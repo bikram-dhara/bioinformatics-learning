@@ -1,49 +1,27 @@
-# FASTA Summary Tool
+# Bioinformatics Learning
 
-A beginner Python project that reads DNA sequences from a FASTA file and prints a small summary for each gene.
+A collection of my beginner projects and practice work in Python and bioinformatics.
 
-This project is for learning Python basics such as functions, dictionaries, loops, conditionals, file handling, string methods, and formatted printing.
+I am using this repository to document what I learn as I build small projects. The code reflects my current learning stage and will improve as I gain experience.
 
-## Files
+## Projects
 
-- `fasta_summary.py` — the Python program.
-- `genes3.fasta` — the sample FASTA input file.
+### 1. [FASTA Summary Tool](./fasta-summary-tool/)
 
-## Requirements
+A beginner Python program that reads DNA sequences from a FASTA file and reports sequence length, validity, GC percentage, start codon, stop codon, and summary statistics.
 
-- Python 3
-- No third-party Python packages are required.
+## Repository structure
 
-## How to run
-
-Open a terminal in this project folder and run:
-
-```bash
-python fasta_summary.py
+```text
+bioinformatics-learning/
+├── README.md
+├── .gitignore
+└── fasta-summary-tool/
+    ├── fasta_summary.py
+    ├── genes3.fasta
+    └── README.md
 ```
 
-The program reads `genes3.fasta` by default.
+## About this repository
 
-To use a different FASTA filename, change the call at the bottom of `fasta_summary.py` from `main()` to, for example:
-
-```python
-main("another_file.fasta")
-```
-
-## What the program reports
-
-For each sequence, the program reports:
-
-- Sequence length.
-- Whether the sequence contains only A, T, G, and C.
-- GC percentage (for valid sequences).
-- Whether the sequence starts with `ATG`.
-- Whether the final codon is `TAA`, `TAG`, or `TGA`, provided the sequence length is divisible by 3.
-
-It also prints the total number of genes, number of valid genes, total number of bases, mean GC percentage among valid genes, and longest valid sequence.
-
-## Notes about the current logic
-
-This is a learning project, not a complete gene or open reading frame (ORF) detector. In particular, the stop-codon check only examines the final codon of a sequence. It does not search for ORFs or check for internal stop codons.
-
-The original assertion checks are kept in `fasta_summary.py` so you can practise checking that individual functions behave as expected.
+This is a learning portfolio. New projects will be added in their own folders, with their code, sample data, and a project-specific README.
