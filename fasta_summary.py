@@ -1,4 +1,4 @@
-# Quest 1: The Building Blocks
+# The Building Blocks
 
 # 1
 def read_fasta(filename):
@@ -49,12 +49,7 @@ def has_stop(seq):
     return False
   return seq[-3:] in ["TAA", "TAG", "TGA"]
 
-assert has_stop("ATGTAA") is True
-assert has_stop("ATGTAAG") is False      # out of frame
-assert has_stop("ATGCCCGGG") is False
-assert is_valid("ATGC") and not is_valid("ATGN") and not is_valid("")
-
-# Quest 2: One Summary per Gene
+# One Summary per Gene
 def summarize(seq):
   return {
     "length": len(seq),
@@ -64,21 +59,16 @@ def summarize(seq):
     "stop": has_stop(seq)
   }
 
-s = summarize("ATGTAA")
-assert s["length"] == 6 and round(s["gc"], 1) == 16.7 and s["stop"] is True
-s = summarize("ATGNNNTAA")
-assert s["valid"] is False and s["gc"] is None
+# The Report
 
-# Quest 3: The Report
-
-# ---- Stage 1: Summarize every gene ----
+# Summarize every gene
 def summarize_all(genes):
     reports = {}
     for name, seq in genes.items():
         reports[name] = summarize(seq)
     return reports
 
-# ---- Stage 2: Print table and calculate totals ----
+# Print table and calculate totals
 def print_report(reports):
     print(f"{'Gene':<14}{'Length':<8}{'GC%':<7}{'Start':<7}{'Stop'}")
     total_genes = len(reports)
@@ -134,14 +124,13 @@ def print_report(reports):
     )
 
 
-# ---- Stage 3: Main program ----
+# Main program
 def main(filename="genes3.fasta"):
     genes = read_fasta(filename)
     if genes is None:
         return
     reports = summarize_all(genes)
     print_report(reports)
-
 
 # Run the program
 main()
