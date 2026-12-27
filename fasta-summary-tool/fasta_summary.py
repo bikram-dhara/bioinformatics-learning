@@ -1,4 +1,4 @@
-# The Building Blocks
+# ---The Building Blocks---
 
 # 1
 def read_fasta(filename):
@@ -49,6 +49,12 @@ def has_stop(seq):
     return False
   return seq[-3:] in ["TAA", "TAG", "TGA"]
 
+assert has_stop("ATGTAA") is True
+assert has_stop("ATGTAAG") is False
+assert has_stop("ATGCCCGGG") is False
+assert is_valid("ATGC") and not is_valid("ATGN") and not is_valid("")
+print("All tests passed")
+
 # One Summary per Gene
 def summarize(seq):
   return {
@@ -59,7 +65,13 @@ def summarize(seq):
     "stop": has_stop(seq)
   }
 
-# The Report
+s = summarize("ATGTAA")
+assert s["length"] == 6 and round(s["gc"], 1) == 16.7 and s["stop"] is True
+s = summarize("ATGNNNTAA")
+assert s["valid"] is False and s["gc"] is None
+print("All tests passed")
+
+# ---The Report---
 
 # Summarize every gene
 def summarize_all(genes):
@@ -124,7 +136,7 @@ def print_report(reports):
     )
 
 
-# Main program
+# ---Main program---
 def main(filename="genes3.fasta"):
     genes = read_fasta(filename)
     if genes is None:
